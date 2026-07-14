@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="description" content="Tinigui - Your trusted source for world news in Arabic, English and French" />
+  <meta name="keywords" content="news, arabic news, french news, tinigui, world news" />
+  <meta name="robots" content="index, follow" />
+  <!-- Security meta tags -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; script-src 'self' 'unsafe-inline';" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Tinigui News" />
+  <meta property="og:description" content="Your trusted source for world news" />
+  <meta property="og:type" content="website" />
+  <title>Tinigui | تينيغي | Tinigui</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/rtl.css" id="rtl-stylesheet" disabled />
+</head>
+<body>
+
+  <!-- Skip navigation (accessibility) -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Security: hidden CSRF token container (for future backend) -->
+  <div id="csrf-meta" data-token="" aria-hidden="true" style="display:none"></div>
+
+  <!-- Breaking News Ticker -->
+  <div class="breaking-bar" role="status" aria-live="polite">
+    <div class="breaking-label" id="breaking-label">BREAKING</div>
+    <div class="ticker-wrapper">
+      <div class="ticker-track" id="ticker-track">
+        <span class="ticker-item">World leaders gather for emergency climate summit in Geneva</span>
+        <span class="ticker-separator">•</span>
+        <span class="ticker-item">Markets surge as central banks signal rate cuts ahead</span>
+        <span class="ticker-separator">•</span>
+        <span class="ticker-item">Historic peace deal signed in Middle East after months of negotiations</span>
+        <span class="ticker-separator">•</span>
+        <span class="ticker-item">Tech giant announces breakthrough in quantum computing</span>
+        <span class="ticker-separator">•</span>
+        <span class="ticker-item">Olympic Games: Record-breaking performances on day three</span>
+        <span class="ticker-separator">•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="header-top">
+      <div class="container">
+        <div class="header-top-inner">
+          <!-- Date, Weather & Contact -->
+          <div class="header-meta">
+            <span class="current-date" id="current-date"></span>
+            <span class="weather-stub" id="weather-stub">&#9728; 24°C</span>
+            <a href="tel:+22238656564" class="header-phone" aria-label="Call us">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              +222 38 65 65 64
+            </a>
+          </div>
+          <!-- Social links -->
+          <div class="social-links" aria-label="Social media">
+            <a href="https://wa.me/22238656564" class="social-link social-whatsapp" aria-label="WhatsApp" rel="noopener noreferrer" target="_blank">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+            </a>
+            <a href="#" class="social-link social-facebook" aria-label="Facebook" rel="noopener noreferrer" target="_blank">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" class="social-link social-tiktok" aria-label="TikTok" rel="noopener noreferrer" target="_blank">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="YouTube" rel="noopener noreferrer" target="_blank">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Telegram" rel="noopener noreferrer" target="_blank">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </a>
+          </div>
+          <!-- Language & Theme Controls -->
+          <div class="header-controls">
+            <div class="lang-switcher" role="group" aria-label="Language switcher">
+              <button class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+              <button class="lang-btn" data-lang="ar" aria-pressed="false">ع</button>
+              <button class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+            </div>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+              <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+              <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logo Band -->
+    <div class="header-logo-band">
+      <div class="container">
+        <div class="logo-band-inner">
+          <!-- Ad slot left -->
+          <div class="header-ad header-ad-left" aria-hidden="true">
+            <div class="ad-placeholder">Advertisement</div>
+          </div>
+          <!-- Logo -->
+          <a href="index.html" class="site-logo" aria-label="Tinigui Home">
+            <div class="logo-icon">
+              <svg width="40" height="40" viewBox="0 0 60 60" fill="none">
+                <rect width="60" height="60" rx="8" fill="var(--accent)"/>
+                <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Playfair Display, serif">T</text>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="logo-main" id="logo-main">Tinigui</span>
+              <span class="logo-tagline" id="logo-tagline">World News · أخبار العالم · Actualités</span>
+            </div>
+          </a>
+          <!-- Ad slot right -->
+          <div class="header-ad header-ad-right" aria-hidden="true">
+            <div class="ad-placeholder">Advertisement</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="main-nav" aria-label="Main navigation">
+      <div class="container">
+        <div class="nav-inner">
+          <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+          <ul class="nav-menu" id="nav-menu" role="list">
+            <li><a href="#" class="nav-link active" data-key="nav_home">Home</a></li>
+            <li class="has-dropdown">
+              <a href="#" class="nav-link" data-key="nav_world">World</a>
+              <ul class="dropdown" role="list">
+                <li><a href="#" data-key="nav_middle_east">Middle East</a></li>
+                <li><a href="#" data-key="nav_africa">Africa</a></li>
+                <li><a href="#" data-key="nav_europe">Europe</a></li>
+                <li><a href="#" data-key="nav_americas">Americas</a></li>
+                <li><a href="#" data-key="nav_asia">Asia-Pacific</a></li>
+              </ul>
+            </li>
+            <li><a href="#" class="nav-link" data-key="nav_politics">Politics</a></li>
+            <li><a href="#" class="nav-link" data-key="nav_economy">Economy</a></li>
+            <li><a href="#" class="nav-link" data-key="nav_technology">Technology</a></li>
+            <li><a href="#" class="nav-link" data-key="nav_sports">Sports</a></li>
+            <li><a href="#" class="nav-link" data-key="nav_culture">Culture</a></li>
+            <li><a href="#" class="nav-link" data-key="nav_science">Science</a></li>
+            <li><a href="#" class="nav-link" data-key="nav_health">Health</a></li>
+          </ul>
+          <!-- Search -->
+          <div class="nav-search">
+            <form class="search-form" role="search" onsubmit="return handleSearch(event)">
+              <input type="search" class="search-input" id="search-input" placeholder="Search..." data-key-placeholder="search_placeholder" aria-label="Search articles" autocomplete="off" maxlength="200" />
+              <button type="submit" class="search-btn" aria-label="Search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content">
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero-section" aria-label="Featured news">
+      <div class="container">
+        <div class="hero-grid">
+
+          <!-- Main Feature Article -->
+          <article class="hero-main" aria-label="Top story">
+            <div class="hero-img-wrap">
+              <img src="https://picsum.photos/seed/hero1/900/500" alt="World leaders at climate summit" loading="eager" class="hero-img" />
+              <div class="hero-img-overlay"></div>
+              <span class="category-badge badge-world" data-key="cat_world">World</span>
+            </div>
+            <div class="hero-content">
+              <div class="article-meta">
+                <time datetime="2026-05-26" class="article-time">May 26, 2026</time>
+                <span class="read-time" data-key="read_min">5 min read</span>
+              </div>
+              <h2 class="hero-title" data-key="hero_main_title">
+                World Leaders Gather for Emergency Climate Summit as Scientists Warn of Critical Tipping Points
+              </h2>
+              <p class="hero-excerpt" data-key="hero_main_excerpt">
+                Heads of state from over 80 nations convened in Geneva for an unprecedented emergency summit as leading climate scientists issued their starkest warning yet — the planet is approaching irreversible tipping points that could reshape civilization as we know it.
+              </p>
+              <a href="#" class="read-more-btn"><span data-key="read_more">Read More</span> <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- Side Stories -->
+          <aside class="hero-side" aria-label="More top stories">
+            <article class="hero-side-card">
+              <div class="side-card-img-wrap">
+                <img src="https://picsum.photos/seed/hero2/400/240" alt="Markets surge" loading="lazy" />
+                <span class="category-badge badge-economy" data-key="cat_economy">Economy</span>
+              </div>
+              <div class="side-card-content">
+                <time datetime="2026-05-26" class="article-time">26 May 2026</time>
+                <h3><a href="#" data-key="hero_side1_title">Global Markets Surge as Central Banks Signal Historic Rate Cuts Across G7 Nations</a></h3>
+              </div>
+            </article>
+            <article class="hero-side-card">
+              <div class="side-card-img-wrap">
+                <img src="https://picsum.photos/seed/hero3/400/240" alt="Peace deal" loading="lazy" />
+                <span class="category-badge badge-politics" data-key="cat_politics">Politics</span>
+              </div>
+              <div class="side-card-content">
+                <time datetime="2026-05-25" class="article-time">25 May 2026</time>
+                <h3><a href="#" data-key="hero_side2_title">Historic Peace Agreement Signed After 18 Months of Secret Negotiations</a></h3>
+              </div>
+            </article>
+            <article class="hero-side-card">
+              <div class="side-card-img-wrap">
+                <img src="https://picsum.photos/seed/hero4/400/240" alt="Quantum computing" loading="lazy" />
+                <span class="category-badge badge-tech" data-key="cat_technology">Technology</span>
+              </div>
+              <div class="side-card-content">
+                <time datetime="2026-05-25" class="article-time">25 May 2026</time>
+                <h3><a href="#" data-key="hero_side3_title">Quantum Breakthrough: Scientists Achieve Error-Free Computation at Room Temperature</a></h3>
+              </div>
+            </article>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LATEST NEWS GRID ===== -->
+    <section class="news-section" aria-labelledby="latest-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="latest-heading">
+            <span class="title-accent" aria-hidden="true"></span><span data-key="section_latest">Latest News</span>
+          </h2>
+          <a href="#" class="view-all" data-key="view_all">View All →</a>
+        </div>
+
+        <div class="news-grid" id="news-grid">
+          <!-- Card 1 -->
+          <article class="news-card" data-category="world">
+            <div class="card-img-wrap">
+              <img src="https://picsum.photos/seed/n1/600/360" alt="Flood zones" loading="lazy" class="card-img" />
+              <span class="category-badge badge-world" data-key="cat_world">World</span>
+              <div class="card-img-overlay"></div>
+            </div>
+            <div class="card-body">
+              <div class="article-meta">
+                <time datetime="2026-05-26" class="article-time">May 26, 2026</time>
+                <span class="read-time">4 min</span>
+              </div>
+              <h3 class="card-title"><a href="#" data-key="n1_title">Massive Flooding Displaces Millions Across South Asia as Monsoon Season Intensifies</a></h3>
+              <p class="card-excerpt" data-key="n1_excerpt">Relief organizations are scrambling to provide aid to over three million people displaced by unprecedented flooding across Bangladesh, India, and Myanmar.</p>
+              <div class="card-footer">
+                <span class="author"><span class="author-avatar">JD</span> <span data-key="n1_author">James Dawson</span></span>
+                <button class="bookmark-btn" aria-label="Bookmark article" title="Bookmark">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="news-card" data-category="politics">
+            <div class="card-img-wrap">
+              <img src="https://picsum.photos/seed/n2/600/360" alt="Election" loading="lazy" class="card-img" />
+              <span class="category-badge badge-politics" data-key="cat_politics">Politics</span>
+              <div class="card-img-overlay"></div>
+            </div>
+            <div class="card-body">
+              <div class="article-meta">
+                <time datetime="2026-05-26" class="article-time">May 26, 2026</time>
+                <span class="read-time">6 min</span>
+              </div>
+              <h3 class="card-title"><a href="#" data-key="n2_title">Surprise Election Results Shake Political Landscape in Three European Nations</a></h3>
+              <p class="card-excerpt" data-key="n2_excerpt">Voters in France, Germany, and Italy delivered stunning verdicts as centrist parties suffered heavy losses to both populist right and green-left coalitions.</p>
+              <div class="card-footer">
+                <span class="author"><span class="author-avatar">ML</span> <span data-key="n2_author">Marie Laurent</span></span>
+                <button class="bookmark-btn" aria-label="Bookmark article" title="Bookmark">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="news-card" data-category="technology">
+            <div class="card-img-wrap">
+              <img src="https://picsum.photos/seed/n3/600/360" alt="AI chip" loading="lazy" class="card-img" />
+              <span class="category-badge badge-tech" data-key="cat_technology">Technology</span>
+              <div class="card-img-overlay"></div>
+            </div>
+            <div class="card-body">
+              <div class="article-meta">
+                <time datetime="2026-05-25" class="article-time">May 25, 2026</time>
+                <span class="read-time">7 min</span>
+              </div>
+              <h3 class="card-title"><a href="#" data-key="n3_title">New AI Chip Architecture Promises 100x Energy Efficiency, Revolutionizing Data Centers</a></h3>
+              <p class="card-excerpt" data-key="n3_excerpt">A Silicon Valley startup unveiled a processor design that could dramatically cut the energy footprint of artificial intelligence training by two orders of magnitude.</p>
+              <div class="card-footer">
+                <span class="author"><span class="author-avatar">SR</span> <span data-key="n3_author">Sara Reeves</span></span>
+                <button class="bookmark-btn" aria-label="Bookmark article" title="Bookmark">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="news-card" data-category="economy">
+            <div class="card-img-wrap">
+              <img src="https://picsum.photos/seed/n4/600/360" alt="Economy" loading="lazy" class="card-img" />
+              <span class="category-badge badge-economy" data-key="cat_economy">Economy</span>
+              <div class="card-img-overlay"></div>
+            </div>
+            <div class="card-body">
+              <div class="article-meta">
+                <time datetime="2026-05-25" class="article-time">May 25, 2026</time>
+                <span class="read-time">5 min</span>
+              </div>
+              <h3 class="card-title"><a href="#" data-key="n4_title">IMF Upgrades Global Growth Forecast as Emerging Markets Outperform Expectations</a></h3>
+              <p class="card-excerpt" data-key="n4_excerpt">The International Monetary Fund revised its global GDP growth projection upward, citing resilient consumer spending and a stronger-than-expected rebound in trade.</p>
+              <div class="card-footer">
+                <span class="author"><span class="author-avatar">AK</span> <span data-key="n4_author">Ahmed Karim</span></span>
+                <button class="bookmark-btn" aria-label="Bookmark article" title="Bookmark">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="news-card" data-category="sports">
+            <div class="card-img-wrap">
+              <img src="https://picsum.photos/seed/n5/600/360" alt="Sports stadium" loading="lazy" class="card-img" />
+              <span class="category-badge badge-sports" data-key="cat_sports">Sports</span>
+              <div class="card-img-overlay"></div>
+            </div>
+            <div class="card-body">
+              <div class="article-meta">
+                <time datetime="2026-05-24" class="article-time">May 24, 2026</time>
+                <span class="read-time">3 min</span>
+              </div>
+              <h3 class="card-title"><a href="#" data-key="n5_title">World Cup 2026: Host Nations Unveil Spectacular Opening Ceremony Plans</a></h3>
+              <p class="card-excerpt" data-key="n5_excerpt">Organizers revealed a breathtaking vision for the World Cup opening ceremony, promising a fusion of cultural heritage and cutting-edge technology.</p>
+              <div class="card-footer">
+                <span class="author"><span class="author-avatar">CB</span> <span data-key="n5_author">Carlos Bello</span></span>
+                <button class="bookmark-btn" aria-label="Bookmark article" title="Bookmark">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="news-card" data-category="health">
+            <div class="card-img-wrap">
+              <img src="https://picsum.photos/seed/n6/600/360" alt="Medical research" loading="lazy" class="card-img" />
+              <span class="category-badge badge-health" data-key="cat_health">Health</span>
+              <div class="card-img-overlay"></div>
+            </div>
+            <div class="card-body">
+              <div class="article-meta">
+                <time datetime="2026-05-24" class="article-time">May 24, 2026</time>
+                <span class="read-time">8 min</span>
+              </div>
+              <h3 class="card-title"><a href="#" data-key="n6_title">Breakthrough Cancer Vaccine Shows 94% Success Rate in Phase 3 Trials Across 12 Countries</a></h3>
+              <p class="card-excerpt" data-key="n6_excerpt">A personalized mRNA cancer vaccine demonstrated extraordinary efficacy in the largest multinational clinical trial ever conducted for oncology treatments.</p>
+              <div class="card-footer">
+                <span class="author"><span class="author-avatar">FN</span> <span data-key="n6_author">Dr. Fatima Nour</span></span>
+                <button class="bookmark-btn" aria-label="Bookmark article" title="Bookmark">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="load-more-wrap">
+          <button class="load-more-btn" id="load-more" data-key="load_more">Load More Articles</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TWO COLUMN: OPINION + MOST READ ===== -->
+    <section class="two-col-section">
+      <div class="container">
+        <div class="two-col-grid">
+
+          <!-- Opinion / Analysis -->
+          <div class="col-opinion">
+            <div class="section-header">
+              <h2 class="section-title">
+                <span class="title-accent" aria-hidden="true"></span><span data-key="section_opinion">Opinion &amp; Analysis</span>
+              </h2>
+            </div>
+            <div class="opinion-list">
+              <article class="opinion-card">
+                <div class="opinion-author-img">
+                  <img src="https://picsum.photos/seed/op1/80/80" alt="Columnist portrait" loading="lazy" />
+                </div>
+                <div class="opinion-content">
+                  <span class="opinion-author-name" data-key="op1_author">Dr. Layla Hassan</span>
+                  <h3><a href="#" data-key="op1_title">The False Promise of AI Regulation: Why Governments Are Already Behind</a></h3>
+                  <p data-key="op1_excerpt">Policy makers are drafting rules for a technology that evolves faster than any legislation can track. We need a fundamentally different approach.</p>
+                </div>
+              </article>
+              <article class="opinion-card">
+                <div class="opinion-author-img">
+                  <img src="https://picsum.photos/seed/op2/80/80" alt="Columnist portrait" loading="lazy" />
+                </div>
+                <div class="opinion-content">
+                  <span class="opinion-author-name" data-key="op2_author">Pierre Moreau</span>
+                  <h3><a href="#" data-key="op2_title">Europe's Green Transition: A Model for the World or a Path to Deindustrialisation?</a></h3>
+                  <p data-key="op2_excerpt">The EU's ambitious climate agenda is admirable, but the social costs being borne by working-class communities demand urgent attention.</p>
+                </div>
+              </article>
+              <article class="opinion-card">
+                <div class="opinion-author-img">
+                  <img src="https://picsum.photos/seed/op3/80/80" alt="Columnist portrait" loading="lazy" />
+                </div>
+                <div class="opinion-content">
+                  <span class="opinion-author-name" data-key="op3_author">Amara Diallo</span>
+                  <h3><a href="#" data-key="op3_title">Africa's Demographic Dividend: The Continent That Could Lead the 21st Century</a></h3>
+                  <p data-key="op3_excerpt">With the youngest population on Earth and rapidly growing tech ecosystems, Africa stands at a historical inflection point.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Most Read -->
+          <div class="col-most-read">
+            <div class="section-header">
+              <h2 class="section-title">
+                <span class="title-accent" aria-hidden="true"></span><span data-key="section_most_read">Most Read</span>
+              </h2>
+            </div>
+            <ol class="most-read-list" aria-label="Most read articles">
+              <li class="most-read-item">
+                <span class="most-read-rank">01</span>
+                <div class="most-read-content">
+                  <a href="#" data-key="mr1_title">The Secret Climate Negotiations That Could Change Everything</a>
+                  <span class="most-read-meta">142K reads</span>
+                </div>
+              </li>
+              <li class="most-read-item">
+                <span class="most-read-rank">02</span>
+                <div class="most-read-content">
+                  <a href="#" data-key="mr2_title">How Quantum Computers Will Render Today's Encryption Obsolete</a>
+                  <span class="most-read-meta">98K reads</span>
+                </div>
+              </li>
+              <li class="most-read-item">
+                <span class="most-read-rank">03</span>
+                <div class="most-read-content">
+                  <a href="#" data-key="mr3_title">The New Space Race: Why the Moon Matters More Than Ever</a>
+                  <span class="most-read-meta">87K reads</span>
+                </div>
+              </li>
+              <li class="most-read-item">
+                <span class="most-read-rank">04</span>
+                <div class="most-read-content">
+                  <a href="#" data-key="mr4_title">Inside the World's Largest Refugee Crisis No One Is Talking About</a>
+                  <span class="most-read-meta">74K reads</span>
+                </div>
+              </li>
+              <li class="most-read-item">
+                <span class="most-read-rank">05</span>
+                <div class="most-read-content">
+                  <a href="#" data-key="mr5_title">Can Vertical Farming Feed a Planet of 10 Billion People?</a>
+                  <span class="most-read-meta">61K reads</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VIDEO SECTION ===== -->
+    <section class="video-section" aria-labelledby="video-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="video-heading">
+            <span class="title-accent" aria-hidden="true"></span><span data-key="section_video">Video</span>
+          </h2>
+          <a href="#" class="view-all" data-key="view_all">View All →</a>
+        </div>
+        <div class="video-grid">
+          <div class="video-card video-card-featured">
+            <div class="video-thumb-wrap">
+              <img src="https://picsum.photos/seed/vid1/800/450" alt="Video thumbnail" loading="lazy" />
+              <button class="play-btn" aria-label="Play video">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </button>
+              <span class="video-duration">12:34</span>
+            </div>
+            <div class="video-meta">
+              <span class="category-badge badge-world" data-key="cat_world">World</span>
+              <h3 data-key="vid1_title">Inside the Geneva Climate Summit: An Exclusive Report</h3>
+              <p class="video-time">2 hours ago</p>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-thumb-wrap">
+              <img src="https://picsum.photos/seed/vid2/400/225" alt="Video thumbnail" loading="lazy" />
+              <button class="play-btn play-btn-sm" aria-label="Play video">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </button>
+              <span class="video-duration">8:17</span>
+            </div>
+            <div class="video-meta">
+              <h3><a href="#" data-key="vid2_title">Markets in 90 Seconds: What the Rate Cut Means for You</a></h3>
+              <p class="video-time">4 hours ago</p>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-thumb-wrap">
+              <img src="https://picsum.photos/seed/vid3/400/225" alt="Video thumbnail" loading="lazy" />
+              <button class="play-btn play-btn-sm" aria-label="Play video">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </button>
+              <span class="video-duration">5:42</span>
+            </div>
+            <div class="video-meta">
+              <h3><a href="#" data-key="vid3_title">The Cancer Vaccine Breakthrough: Scientists Explain</a></h3>
+              <p class="video-time">6 hours ago</p>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-thumb-wrap">
+              <img src="https://picsum.photos/seed/vid4/400/225" alt="Video thumbnail" loading="lazy" />
+              <button class="play-btn play-btn-sm" aria-label="Play video">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </button>
+              <span class="video-duration">9:05</span>
+            </div>
+            <div class="video-meta">
+              <h3><a href="#" data-key="vid4_title">World Cup 2026: Behind the Scenes of the Opening Ceremony</a></h3>
+              <p class="video-time">8 hours ago</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NEWSLETTER STRIP ===== -->
+    <section class="newsletter-section" aria-labelledby="newsletter-heading">
+      <div class="container">
+        <div class="newsletter-inner">
+          <div class="newsletter-text">
+            <h2 id="newsletter-heading" data-key="newsletter_title">Stay Informed</h2>
+            <p data-key="newsletter_sub">Get the top stories delivered to your inbox every morning.</p>
+          </div>
+          <form class="newsletter-form" onsubmit="return handleNewsletter(event)" novalidate>
+            <div class="newsletter-fields">
+              <input type="email" class="newsletter-input" id="newsletter-email" placeholder="your@email.com" data-key-placeholder="email_placeholder" required aria-label="Email address" maxlength="254" autocomplete="email" />
+              <button type="submit" class="newsletter-btn" data-key="subscribe_btn">Subscribe</button>
+            </div>
+            <p class="newsletter-privacy" data-key="newsletter_privacy">We respect your privacy. Unsubscribe at any time.</p>
+            <div class="newsletter-msg" id="newsletter-msg" aria-live="polite" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Brand -->
+          <div class="footer-brand">
+            <a href="index.html" class="footer-logo" aria-label="Tinigui Home">
+              <svg width="32" height="32" viewBox="0 0 60 60" fill="none">
+                <rect width="60" height="60" rx="8" fill="var(--accent)"/>
+                <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Playfair Display, serif">T</text>
+              </svg>
+              <span>Tinigui</span>
+            </a>
+            <p class="footer-desc" data-key="footer_desc">Providing accurate, balanced, and independent journalism since 2024. Your trusted source for world news in three languages.</p>
+            <div class="footer-social" aria-label="Social links">
+              <a href="https://wa.me/22238656564" class="social-link social-whatsapp" aria-label="WhatsApp" rel="noopener noreferrer" target="_blank">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+              </a>
+              <a href="#" class="social-link social-facebook" aria-label="Facebook" rel="noopener noreferrer" target="_blank">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </a>
+              <a href="#" class="social-link social-tiktok" aria-label="TikTok" rel="noopener noreferrer" target="_blank">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+              </a>
+              <a href="#" class="social-link" aria-label="YouTube" rel="noopener noreferrer" target="_blank">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </a>
+            </div>
+            <a href="tel:+22238656564" class="footer-phone" aria-label="Call us">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              +222 38 65 65 64
+            </a>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer-col">
+            <h3 class="footer-col-title" data-key="footer_sections">Sections</h3>
+            <ul class="footer-links" role="list">
+              <li><a href="#" data-key="nav_world">World</a></li>
+              <li><a href="#" data-key="nav_politics">Politics</a></li>
+              <li><a href="#" data-key="nav_economy">Economy</a></li>
+              <li><a href="#" data-key="nav_technology">Technology</a></li>
+              <li><a href="#" data-key="nav_sports">Sports</a></li>
+              <li><a href="#" data-key="nav_culture">Culture</a></li>
+              <li><a href="#" data-key="nav_science">Science</a></li>
+              <li><a href="#" data-key="nav_health">Health</a></li>
+            </ul>
+          </div>
+
+          <!-- Company -->
+          <div class="footer-col">
+            <h3 class="footer-col-title" data-key="footer_company">Company</h3>
+            <ul class="footer-links" role="list">
+              <li><a href="#" data-key="footer_about">About Us</a></li>
+              <li><a href="#" data-key="footer_team">Our Team</a></li>
+              <li><a href="#" data-key="footer_careers">Careers</a></li>
+              <li><a href="#" data-key="footer_advertise">Advertise</a></li>
+              <li><a href="#" data-key="footer_contact">Contact</a></li>
+              <li><a href="#" data-key="footer_ethics">Editorial Ethics</a></li>
+            </ul>
+          </div>
+
+          <!-- Legal -->
+          <div class="footer-col">
+            <h3 class="footer-col-title" data-key="footer_legal">Legal</h3>
+            <ul class="footer-links" role="list">
+              <li><a href="#" data-key="footer_privacy">Privacy Policy</a></li>
+              <li><a href="#" data-key="footer_terms">Terms of Service</a></li>
+              <li><a href="#" data-key="footer_cookies">Cookie Policy</a></li>
+              <li><a href="#" data-key="footer_accessibility">Accessibility</a></li>
+              <li><a href="#" data-key="footer_corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom-inner">
+          <p class="footer-copy" data-key="footer_copy">&copy; 2026 Tinigui. All rights reserved.</p>
+          <div class="footer-bottom-langs" aria-label="Language options">
+            <button class="footer-lang-btn" data-lang="en">English</button>
+            <button class="footer-lang-btn" data-lang="ar">العربية</button>
+            <button class="footer-lang-btn" data-lang="fr">Français</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie Consent Banner -->
+  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookie consent" aria-modal="false" style="display:none">
+    <div class="cookie-content">
+      <p><span data-key="cookie_text">We use cookies to improve your experience. By continuing to use our site, you accept our cookie policy.</span></p>
+      <div class="cookie-actions">
+        <button class="cookie-accept" id="cookie-accept" data-key="cookie_accept">Accept All</button>
+        <button class="cookie-decline" id="cookie-decline" data-key="cookie_decline">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

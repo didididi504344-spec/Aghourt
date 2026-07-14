@@ -1,0 +1,154 @@
+/* ============================================================
+   TINIGUI — RTL STYLESHEET (Arabic)
+   ============================================================ */
+
+[dir="rtl"] {
+  font-family: var(--font-arabic);
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4 {
+  font-family: 'Noto Sans Arabic', 'Amiri', serif;
+}
+
+/* Flip flex directions */
+[dir="rtl"] .header-top-inner,
+[dir="rtl"] .logo-band-inner,
+[dir="rtl"] .nav-inner,
+[dir="rtl"] .footer-bottom-inner,
+[dir="rtl"] .newsletter-inner,
+[dir="rtl"] .cookie-actions,
+[dir="rtl"] .card-footer,
+[dir="rtl"] .author,
+[dir="rtl"] .article-meta,
+[dir="rtl"] .opinion-card,
+[dir="rtl"] .most-read-item,
+[dir="rtl"] .lang-switcher {
+  flex-direction: row-reverse;
+}
+
+/* Text alignment */
+[dir="rtl"] .hero-excerpt,
+[dir="rtl"] .card-excerpt,
+[dir="rtl"] .footer-desc,
+[dir="rtl"] .opinion-content p,
+[dir="rtl"] .newsletter-text p {
+  text-align: right;
+}
+
+[dir="rtl"] .hero-title,
+[dir="rtl"] .hero-content,
+[dir="rtl"] .card-title,
+[dir="rtl"] .section-title,
+[dir="rtl"] .opinion-content h3,
+[dir="rtl"] .most-read-content a,
+[dir="rtl"] .footer-col-title,
+[dir="rtl"] .logo-main,
+[dir="rtl"] .logo-tagline {
+  text-align: right;
+}
+
+/* Dropdown - flip position */
+[dir="rtl"] .dropdown {
+  left: auto;
+  right: 0;
+}
+[dir="rtl"] .dropdown li a {
+  text-align: right;
+}
+[dir="rtl"] .dropdown li a:hover {
+  padding-left: 16px;
+  padding-right: 22px;
+}
+
+/* Nav link hover padding flip */
+[dir="rtl"] .nav-link {
+  letter-spacing: 0;
+}
+
+/* Badges */
+[dir="rtl"] .hero-img-wrap .category-badge,
+[dir="rtl"] .side-card-img-wrap .category-badge,
+[dir="rtl"] .card-img-wrap .category-badge {
+  left: auto;
+  right: 16px;
+}
+[dir="rtl"] .side-card-img-wrap .category-badge {
+  right: 8px;
+}
+[dir="rtl"] .card-img-wrap .category-badge {
+  right: 12px;
+}
+
+/* Video duration */
+[dir="rtl"] .video-duration {
+  right: auto;
+  left: 10px;
+}
+
+/* Read more arrow */
+[dir="rtl"] .read-more-btn span {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+/* Nav search */
+[dir="rtl"] .nav-search {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+/* Search input */
+[dir="rtl"] .search-input {
+  text-align: right;
+}
+
+/* Footer brand */
+[dir="rtl"] .footer-logo {
+  flex-direction: row-reverse;
+}
+[dir="rtl"] .footer-links a {
+  text-align: right;
+  display: block;
+}
+
+/* Back to top — flip side */
+[dir="rtl"] .back-to-top {
+  right: auto;
+  left: 28px;
+}
+
+/* Cookie banner */
+[dir="rtl"] .cookie-content p {
+  text-align: right;
+}
+
+/* Section header */
+[dir="rtl"] .section-header {
+  flex-direction: row-reverse;
+}
+
+/* Ticker */
+[dir="rtl"] .ticker-track {
+  animation-direction: reverse;
+}
+[dir="rtl"] .breaking-bar {
+  flex-direction: row-reverse;
+}
+
+/* Mobile RTL */
+@media (max-width: 768px) {
+  [dir="rtl"] .nav-menu.open {
+    flex-direction: column;
+  }
+  [dir="rtl"] .dropdown li a:hover {
+    padding-right: 32px;
+    padding-left: 16px;
+  }
+  [dir="rtl"] .back-to-top {
+    left: 16px;
+    right: auto;
+  }
+}
